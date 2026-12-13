@@ -1,0 +1,18 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f1f3f5; color: #222; }
+header { background: #263746; color: white; text-align: center; padding: 22px; }
+header h1 { margin: 0 0 8px; }
+nav { background: #405568; padding: 12px; text-align: center; }
+button { background: #2463a6; color: white; border: 0; padding: 10px 15px; margin: 4px; border-radius: 4px; cursor: pointer; }
+button.grey { background: #687786; }
+main { width: 92%; max-width: 1000px; margin: 25px auto; min-height: 450px; }
+.card { background: white; padding: 18px; margin-bottom: 18px; border-radius: 7px; box-shadow: 0 2px 6px #d9dee3; }
+.cards { display: flex; gap: 15px; flex-wrap: wrap; }
+.cards .card { flex: 1; text-align: center; }
+.cards p { font-size: 26px; font-weight: bold; color: #2463a6; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input, select { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #cbd0d5; border-radius: 4px; box-sizing: border-box; }
+table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+th, td { border: 1px solid #d8dde2; padding: 9px; text-align: left; }
+th { background: #e9edf1; }
+.scroll { overflow-x: auto; }
+.hide { display: none; }

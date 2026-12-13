@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gym Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Gym Management System</h1>
+    <p>Member and trainer records</p>
+</header>
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('members')">Members</button>
+    <button onclick="showSection('trainers')">Trainers</button>
+</nav>
+<main>
+    <section id="dashboard">
+        <h2>Dashboard</h2>
+        <div class="cards">
+            <div class="card"><h3>Total Members</h3><p id="memberCount">0</p></div>
+            <div class="card"><h3>Total Trainers</h3><p id="trainerCount">0</p></div>
+        </div>
+        <button onclick="makeBackup()">Create Member Backup</button>
+        <p id="backupMessage"></p>
+    </section>
+
+    <section id="members" class="hide">
+        <h2>Members</h2>
+        <div class="card">
+            <h3 id="memberTitle">Add Member</h3>
+            <input type="hidden" id="memberEditId">
+            <label>Name</label><input id="memberName" placeholder="Member name">
+            <label>Phone</label><input id="memberPhone" placeholder="Phone number">
+            <label>Plan</label>
+            <select id="memberPlan"><option>Monthly</option><option>Quarterly</option><option>Yearly</option></select>
+            <button onclick="saveMember()">Save Member</button>
+            <button class="grey" onclick="clearMemberForm()">Clear</button>
+            <p id="memberMessage"></p>
+        </div>
+        <div class="card">
+            <h3>Member List</h3>
+            <input id="memberSearch" placeholder="Search members" oninput="loadMembers()">
+            <div class="scroll"><table>
+                <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Plan</th><th>Action</th></tr></thead>
+                <tbody id="memberRows"></tbody>
+            </table></div>
+        </div>
+    </section>
+
+    <section id="trainers" class="hide">
+        <h2>Trainers</h2>
+        <div class="card">
+            <h3 id="trainerTitle">Add Trainer</h3>
+            <input type="hidden" id="trainerEditId">
+            <label>Name</label><input id="trainerName" placeholder="Trainer name">
+            <label>Phone</label><input id="trainerPhone" placeholder="Phone number">
+            <label>Speciality</label><input id="trainerSpeciality" placeholder="Fitness / Yoga">
+            <button onclick="saveTrainer()">Save Trainer</button>
+            <button class="grey" onclick="clearTrainerForm()">Clear</button>
+            <p id="trainerMessage"></p>
+        </div>
+        <div class="card">
+            <h3>Trainer List</h3>
+            <input id="trainerSearch" placeholder="Search trainers" oninput="loadTrainers()">
+            <div class="scroll"><table>
+                <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Speciality</th><th>Action</th></tr></thead>
+                <tbody id="trainerRows"></tbody>
+            </table></div>
+        </div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
